@@ -23,10 +23,9 @@ public final class BrokenWarningsClient implements ClientModInitializer {
 
         traceManager.info("Initialize client");
 
-        CommandManager.initialize();
-        traceManager.info("Registered client commands");
+//        CommandManager.initialize();
+//        traceManager.info("Registered client commands");
 
-        // Register during initialization; player/world become available later.
         ClientTickEvents.END_CLIENT_TICK.register(notificationManager::tick);
         traceManager.info("Registered durability notifications");
     }

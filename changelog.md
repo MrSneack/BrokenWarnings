@@ -1,17 +1,16 @@
-# Unreleased
+# V 0.1.0 BETA
 
-- Fixed durability percentage calculation and invalid-item handling
-- Registered client commands and durability checks during initialization
-- Prevented repeated low-durability notifications for the same item
-- Added safe recovery for malformed configuration files
-- Fixed logger message formatting and completed warning translations
-
-# V 0.1.0
-
-- Added a command system
 - Added a localization(English, Russian, French, Deutsche, Chinese)
 - Added a save system
 - Remove not used files
 - Fix crashs related to the old project name
 - Added separate class for Debug Trace and move all traces in here
 - Checking the item in the player’s hand has been moved to a separate class
+- Fixed durability percentage calculation and invalid-item handling
+- Registered client commands and durability checks during initialization
+- Prevented repeated low-durability notifications for the same item
+- Added safe recovery for malformed configuration files
+- Fixed logger message formatting and completed warning 
+- Added chat and above the hotbar notifications about low durability
+- Added README
+- Full rewrite localization

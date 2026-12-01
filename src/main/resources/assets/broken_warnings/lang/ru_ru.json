@@ -1,4 +1,5 @@
 {
-  "commands.brokenwarnings.status": "Broken Warnings запущен.",
-  "text.brokenwarnings.low_durability": "Низкая прочность: у предмета %s осталось %s."
+  "text.brokenwarnings.attention": "Внимание!",
+  "text.brokenwarnings.low_durability": "%s Низкая прочность: у предмета %s осталось %s.",
+  "text.brokenwarnings.chat_low_durability": "%s Ваш предмет: %s имеет менее %s прочности!"
 }

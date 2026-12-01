@@ -1,4 +1,5 @@
 {
-  "commands.brokenwarnings.status": "Broken Warnings ist aktiv.",
-  "text.brokenwarnings.low_durability": "Geringe Haltbarkeit: %s hat nur noch %s."
+  "text.brokenwarnings.attention": "Achtung!",
+  "text.brokenwarnings.low_durability": "%s Geringe Haltbarkeit: %s hat %s übrig.",
+  "text.brokenwarnings.chat_low_durability": "%s Ihr Artikel: %s hat weniger als %s Haltbarkeit übrig!"
 }

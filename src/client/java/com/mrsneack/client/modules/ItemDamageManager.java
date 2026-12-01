@@ -13,10 +13,6 @@ public class ItemDamageManager {
         return item.isEmpty() || !item.isDamageable() ? ItemStack.EMPTY : item;
     }
 
-    /**
-     * Returns the remaining durability in the range 0..100, or -1 when the
-     * supplied stack is not damageable.
-     */
     public int getDurabilityPercent(ItemStack item) {
         if (item == null || item.isEmpty() || !item.isDamageable()) {
             return -1;

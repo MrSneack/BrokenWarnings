@@ -11,6 +11,9 @@ public class NotificationsManager {
 
     private ItemStack trackedStack = ItemStack.EMPTY;
     private boolean warningSent;
+    private boolean chatWarningSent;
+
+    private static final DebugTraceManager traceManager = new DebugTraceManager();
 
     public void tick(MinecraftClient client) {
         if (client.player == null || client.world == null) {
@@ -24,7 +27,6 @@ public class NotificationsManager {
             return;
         }
 
-        // A new stack should be eligible for its own warning.
         if (item != trackedStack) {
             trackedStack = item;
             warningSent = false;
@@ -36,20 +38,32 @@ public class NotificationsManager {
         if (durabilityPercentage >= 0 && durabilityPercentage <= warningThreshold && !warningSent) {
             Text message = Text.translatable(
                     "text.brokenwarnings.low_durability",
+                    Text.translatable("text.brokenwarnings.attention").formatted(Formatting.DARK_RED),
                     item.getName(),
                     durabilityPercentage + "%"
-            ).formatted(Formatting.YELLOW);
+            ).formatted(Formatting.GOLD);
 
             client.player.sendMessage(message, true);
             warningSent = true;
+            traceManager.info(String.valueOf(durabilityPercentage));
         } else if (durabilityPercentage > warningThreshold) {
-            // Allow another warning if the item is repaired above the threshold.
             warningSent = false;
         }
+
+        int chatWarningThreshold = BrokenWarningsClient.config.chatMessageDurabilityPercentage;
+
+        if(durabilityPercentage >= 0 && !chatWarningSent && durabilityPercentage <= chatWarningThreshold ) {
+            Text message = Text.translatable("text.brokenwarnings.chat_low_durability", Text.translatable("text.brokenwarnings.attention").formatted(Formatting.RED), Text.literal(item.getName().getString()).formatted(Formatting.YELLOW), Text.literal(durabilityPercentage + "%").formatted(Formatting.YELLOW));
+
+            client.player.sendMessage(message, false);
+            chatWarningSent = true;
+            traceManager.info(String.valueOf(durabilityPercentage));
+        } 
     }
 
     private void reset() {
         trackedStack = ItemStack.EMPTY;
+        chatWarningSent = false;
         warningSent = false;
     }
 }

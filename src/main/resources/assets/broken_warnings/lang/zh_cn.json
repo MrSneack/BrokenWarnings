@@ -1,4 +1,5 @@
 {
-  "commands.brokenwarnings.status": "Broken Warnings 正在运行。",
-  "text.brokenwarnings.low_durability": "耐久度过低：%s 仅剩 %s。"
+  "text.brokenwarnings.low_durability": "%s 耐久度过低：%s 仅剩 %s。",
+  "text.brokenwarnings.attention": "注意事项!",
+  "text.brokenwarnings.chat_low_durability": "%s 你的物品: %s 的耐久性还不到 %s!"
 }

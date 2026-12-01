@@ -13,11 +13,13 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 public class SaveManager {
-    private static final int DEFAULT_DURABILITY_PERCENTAGE = 30;
+    private static final int DEFAULT_DURABILITY_PERCENTAGE = 15;
+    private static final int DEFAULT_CHAT_MESSAGE_DURABILITY_PERCENTAGE = 30;
 
     public static class BrokenWarningsData {
-        public boolean debug = true;
+        public boolean debug = false;
         public int durabilityPercentage = DEFAULT_DURABILITY_PERCENTAGE;
+        public int chatMessageDurabilityPercentage = DEFAULT_CHAT_MESSAGE_DURABILITY_PERCENTAGE;
         public boolean isStopEnabled = false;
     }
 
@@ -94,7 +96,6 @@ public class SaveManager {
             }
             save();
         } catch (IOException e) {
-            // Keep the original file intact when it cannot be backed up.
             traceManager.error("Unable to back up invalid BrokenWarnings.json: " + e.getMessage());
         }
     }
