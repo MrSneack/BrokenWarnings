@@ -13,13 +13,11 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 public class SaveManager {
-    private static final int DEFAULT_DURABILITY_PERCENTAGE = 15;
-    private static final int DEFAULT_CHAT_MESSAGE_DURABILITY_PERCENTAGE = 30;
 
     public static class BrokenWarningsData {
         public boolean debug = false;
-        public int durabilityPercentage = DEFAULT_DURABILITY_PERCENTAGE;
-        public int chatMessageDurabilityPercentage = DEFAULT_CHAT_MESSAGE_DURABILITY_PERCENTAGE;
+        public int durabilityPercentage = 15;
+        public int chatMessageDurabilityPercentage = 30;
         public boolean isStopEnabled = false;
     }
 

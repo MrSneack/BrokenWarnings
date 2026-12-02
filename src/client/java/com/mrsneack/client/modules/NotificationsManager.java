@@ -5,6 +5,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import org.jetbrains.annotations.NotNull;
 
 public class NotificationsManager {
     private final ItemDamageManager itemDamageManager = new ItemDamageManager();
@@ -15,7 +16,7 @@ public class NotificationsManager {
 
     private static final DebugTraceManager traceManager = new DebugTraceManager();
 
-    public void tick(MinecraftClient client) {
+    public void tick(@NotNull MinecraftClient client) {
         if (client.player == null || client.world == null) {
             reset();
             return;

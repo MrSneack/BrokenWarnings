@@ -18,3 +18,4 @@
 # V 0.1.1 BETA
 
 - Added offhand item durability check
+- Added multi-versions
