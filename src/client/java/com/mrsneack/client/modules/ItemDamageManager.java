@@ -9,8 +9,23 @@ public class ItemDamageManager {
             return ItemStack.EMPTY;
         }
 
-        ItemStack item = client.player.getMainHandStack();
-        return item.isEmpty() || !item.isDamageable() ? ItemStack.EMPTY : item;
+        ItemStack mainHand = client.player.getMainHandStack();
+        ItemStack offHand = client.player.getOffHandStack();
+
+        boolean mainValid = !mainHand.isEmpty() && mainHand.isDamageable();
+        boolean offValid = !offHand.isEmpty() && offHand.isDamageable();
+
+        if (mainValid && offValid) {
+            int mainPercent = getDurabilityPercent(mainHand);
+            int offPercent = getDurabilityPercent(offHand);
+            return offPercent >= 0 && offPercent < mainPercent ? offHand : mainHand;
+        }
+
+        if (mainValid) {
+            return mainHand;
+        }
+
+        return offValid ? offHand : ItemStack.EMPTY;
     }
 
     public int getDurabilityPercent(ItemStack item) {

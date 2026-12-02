@@ -14,3 +14,7 @@
 - Added chat and above the hotbar notifications about low durability
 - Added README
 - Full rewrite localization
+
+# V 0.1.1 BETA
+
+- Added offhand item durability check
