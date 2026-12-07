@@ -35,8 +35,9 @@ public class NotificationsManager {
 
         int durabilityPercentage = itemDamageManager.getDurabilityPercent(item);
         int warningThreshold = BrokenWarningsClient.config.durabilityPercentage;
+        boolean notificationsEnabled = BrokenWarningsClient.config.isNotificationEnabled;
 
-        if (durabilityPercentage >= 0 && durabilityPercentage <= warningThreshold && !warningSent) {
+        if (durabilityPercentage >= 0 && durabilityPercentage <= warningThreshold && !warningSent &&  notificationsEnabled) {
             Text message = Text.translatable(
                     "text.brokenwarnings.low_durability",
                     Text.translatable("text.brokenwarnings.attention").formatted(Formatting.DARK_RED),
@@ -52,8 +53,9 @@ public class NotificationsManager {
         }
 
         int chatWarningThreshold = BrokenWarningsClient.config.chatMessageDurabilityPercentage;
+        boolean chatEnabled = BrokenWarningsClient.config.isChatMessageEnabled;
 
-        if(durabilityPercentage >= 0 && !chatWarningSent && durabilityPercentage <= chatWarningThreshold ) {
+        if(durabilityPercentage >= 0 && !chatWarningSent && durabilityPercentage <= chatWarningThreshold && chatEnabled) {
             Text message = Text.translatable("text.brokenwarnings.chat_low_durability", Text.translatable("text.brokenwarnings.attention").formatted(Formatting.RED), Text.literal(item.getName().getString()).formatted(Formatting.YELLOW), Text.literal(durabilityPercentage + "%").formatted(Formatting.YELLOW));
 
             client.player.sendMessage(message, false);

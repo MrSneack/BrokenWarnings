@@ -18,7 +18,10 @@ public class SaveManager {
         public boolean debug = false;
         public int durabilityPercentage = 15;
         public int chatMessageDurabilityPercentage = 30;
-        public boolean isStopEnabled = false;
+        public int stopDurabilityPercentage = 5;
+        public boolean isBlockEnabled = true;
+        public boolean isChatMessageEnabled = true;
+        public boolean isNotificationEnabled = true;
     }
 
     private final DebugTraceManager traceManager = new DebugTraceManager();
@@ -63,11 +66,9 @@ public class SaveManager {
                 }
 
                 brokenWarningsData = loaded;
-                if (brokenWarningsData.durabilityPercentage < 1
-                        || brokenWarningsData.durabilityPercentage > 100) {
-                    traceManager.warn("Invalid durabilityPercentage in BrokenWarnings.json; clamping to 1..100");
-                    brokenWarningsData.durabilityPercentage =
-                            Math.max(1, Math.min(100, brokenWarningsData.durabilityPercentage));
+                if (brokenWarningsData.durabilityPercentage < 10 || brokenWarningsData.durabilityPercentage > 45) {
+                    traceManager.warn("Invalid durabilityPercentage in BrokenWarnings.json; clamping to 10..45");
+                    brokenWarningsData.durabilityPercentage = Math.max(10, Math.min(45, brokenWarningsData.durabilityPercentage));
                     save();
                 }
 
