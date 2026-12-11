@@ -19,3 +19,10 @@
 
 - Added offhand item durability check
 - Added multi-versions
+
+# V 0.2.0 BETA
+
+- Added HEX color manager
+- Change all default color formatting to the new one
+- Added block item using at low durability
+- Updated localization

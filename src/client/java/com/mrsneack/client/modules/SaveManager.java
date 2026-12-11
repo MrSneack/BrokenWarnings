@@ -22,6 +22,10 @@ public class SaveManager {
         public boolean isBlockEnabled = true;
         public boolean isChatMessageEnabled = true;
         public boolean isNotificationEnabled = true;
+        public String titleColor = "FF5555";
+        public String attentionColor = "AA0000";
+        public String warningColor = "FFAA00";
+        public String chatColor = "FFFF55";
     }
 
     private final DebugTraceManager traceManager = new DebugTraceManager();

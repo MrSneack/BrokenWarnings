@@ -4,7 +4,6 @@ import com.mrsneack.client.BrokenWarningsClient;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
 import org.jetbrains.annotations.NotNull;
 
 public class NotificationsManager {
@@ -37,13 +36,16 @@ public class NotificationsManager {
         int warningThreshold = BrokenWarningsClient.config.durabilityPercentage;
         boolean notificationsEnabled = BrokenWarningsClient.config.isNotificationEnabled;
 
-        if (durabilityPercentage >= 0 && durabilityPercentage <= warningThreshold && !warningSent &&  notificationsEnabled) {
-            Text message = Text.translatable(
-                    "text.brokenwarnings.low_durability",
-                    Text.translatable("text.brokenwarnings.attention").formatted(Formatting.DARK_RED),
-                    item.getName(),
-                    durabilityPercentage + "%"
-            ).formatted(Formatting.GOLD);
+        if (durabilityPercentage >= 0 && durabilityPercentage <= warningThreshold && !warningSent && notificationsEnabled) {
+            Text message = ColorManager.color(
+                    Text.translatable(
+                            "text.brokenwarnings.low_durability",
+                            ColorManager.color(Text.translatable("text.brokenwarnings.attention"), BrokenWarningsClient.config.attentionColor),
+                            item.getName(),
+                            durabilityPercentage + "%"
+                    ),
+                    BrokenWarningsClient.config.warningColor
+            );
 
             client.player.sendMessage(message, true);
             warningSent = true;
@@ -55,13 +57,18 @@ public class NotificationsManager {
         int chatWarningThreshold = BrokenWarningsClient.config.chatMessageDurabilityPercentage;
         boolean chatEnabled = BrokenWarningsClient.config.isChatMessageEnabled;
 
-        if(durabilityPercentage >= 0 && !chatWarningSent && durabilityPercentage <= chatWarningThreshold && chatEnabled) {
-            Text message = Text.translatable("text.brokenwarnings.chat_low_durability", Text.translatable("text.brokenwarnings.attention").formatted(Formatting.RED), Text.literal(item.getName().getString()).formatted(Formatting.YELLOW), Text.literal(durabilityPercentage + "%").formatted(Formatting.YELLOW));
+        if (durabilityPercentage >= 0 && !chatWarningSent && durabilityPercentage <= chatWarningThreshold && chatEnabled) {
+            Text message = Text.translatable(
+                    "text.brokenwarnings.chat_low_durability",
+                    ColorManager.color(Text.translatable("text.brokenwarnings.attention"), BrokenWarningsClient.config.attentionColor),
+                    ColorManager.color(Text.literal(item.getName().getString()), BrokenWarningsClient.config.chatColor),
+                    ColorManager.color(Text.literal(durabilityPercentage + "%"), BrokenWarningsClient.config.chatColor)
+            );
 
             client.player.sendMessage(message, false);
             chatWarningSent = true;
             traceManager.info(String.valueOf(durabilityPercentage));
-        } 
+        }
     }
 
     private void reset() {
