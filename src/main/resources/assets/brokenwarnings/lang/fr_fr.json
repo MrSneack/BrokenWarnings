@@ -1,5 +1,6 @@
 {
   "text.brokenwarnings.low_durability": "%s Faible durabilité: %s a %s restant.",
   "text.brokenwarnings.attention": "Attention!",
-  "text.brokenwarnings.chat_low_durability": "%s Votre objet: %s a moins de %s de durabilité restante!"
+  "text.brokenwarnings.chat_low_durability": "%s Votre objet: %s a moins de %s de durabilité restante!",
+  "text.brokenwarnings.title": "Attention ! Utilisation de l'objet indisponible"
 }
