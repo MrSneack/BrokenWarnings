@@ -1,5 +1,6 @@
 {
   "text.brokenwarnings.attention": "Attention!",
   "text.brokenwarnings.low_durability": "%s Low durability: %s has %s remaining.",
-  "text.brokenwarnings.chat_low_durability": "%s Your item: %s has less than %s durability left!"
+  "text.brokenwarnings.chat_low_durability": "%s Your item: %s has less than %s durability left!",
+  "text.brokenwarnings.title": "Attention! Item usage unavailable"
 }

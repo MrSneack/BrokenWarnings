@@ -3,15 +3,20 @@
   "id": "brokenwarnings",
   "version": "${version}",
   "name": "Broken Warnings",
-  "description": "",
+  "description": "Broken Warnings is a mod that notifies players when their items are about to break.",
   "authors": [
     "MrSneack"
   ],
-  "contact": {},
+  "contact": {
+    "Github": "https://github.com/MrSneack/BrokenWarnings"
+  },
   "license": "All-Rights-Reserved",
   "icon": "assets/brokenwarnings/icon.png",
   "environment": "client",
   "entrypoints": {
+    "main": [
+      "com.mrsneack.BrokenWarnings"
+    ],
     "client": [
       "com.mrsneack.client.BrokenWarningsClient"
     ]

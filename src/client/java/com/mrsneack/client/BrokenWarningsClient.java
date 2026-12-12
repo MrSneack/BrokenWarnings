@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 public final class BrokenWarningsClient implements ClientModInitializer {
 
-    public static final SaveManager saveManager = new SaveManager();
+    private static final SaveManager saveManager = new SaveManager();
     public static final SaveManager.BrokenWarningsData config = saveManager.load();
 
     private final DebugTraceManager traceManager = new DebugTraceManager();
@@ -21,11 +21,12 @@ public final class BrokenWarningsClient implements ClientModInitializer {
 
         traceManager.info("Initialize client");
 
-//        CommandManager.initialize();
-//        traceManager.info("Registered client commands");
+        CommandManager.initialize();
+        traceManager.info("Registered client commands");
+        traceManager.info("StopDamageManager init");
+        stopDamageManager.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(notificationManager::tick);
-        // ClientTickEvents.END_CLIENT_TICK.register(stopDamageManager::tick);
         traceManager.info("Registered durability notifications");
     }
 }
