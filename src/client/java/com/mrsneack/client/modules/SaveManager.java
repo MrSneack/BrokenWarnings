@@ -19,7 +19,7 @@ public class SaveManager {
         public int durabilityPercentage = 15;
         public int chatMessageDurabilityPercentage = 30;
         public int stopDurabilityPercentage = 5;
-        public boolean isBlockEnabled = true;
+        public boolean isBreakProtectionEnabled = false;
         public boolean isChatMessageEnabled = true;
         public boolean isNotificationEnabled = true;
         public String titleColor = "FF5555";

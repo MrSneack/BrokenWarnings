@@ -24,5 +24,7 @@
 
 - Added HEX color manager
 - Change all default color formatting to the new one
-- Added block item using at low durability
 - Updated localization
+- Added Broken Protection
+- Removed offhand item durability check for revision
+- Updated README

@@ -21,13 +21,12 @@ public final class BrokenWarningsClient implements ClientModInitializer {
 
         traceManager.info("Initialize client");
 
-//        CommandManager.initialize();
-//        traceManager.info("Registered client commands");
+        CommandManager.initialize();
+        traceManager.info("Registered client commands");
         traceManager.info("StopDamageManager init");
-        stopDamageManager.init();
+        stopDamageManager.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(notificationManager::tick);
-        ClientTickEvents.START_CLIENT_TICK.register(stopDamageManager::tick);
         traceManager.info("Registered durability notifications");
     }
 }

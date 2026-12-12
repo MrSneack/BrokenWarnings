@@ -17,7 +17,7 @@ public class ItemDamageManager {
             return mainHand;
         }
 
-        return mainValid ? mainHand : ItemStack.EMPTY;
+        return ItemStack.EMPTY;
     }
 
     public int getDurabilityPercent(ItemStack item) {

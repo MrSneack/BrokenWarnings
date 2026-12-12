@@ -5,7 +5,6 @@
 The mod features flexible configuration options through [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu).
 
 # In Development
-- **Preventing item usage** when durability is too low
 - **Mod configuration** through Mod Menu
 - **Emergency item usage keybind**
 - **Customizable notifications**, including visual styles and sounds
