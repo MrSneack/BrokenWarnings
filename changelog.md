@@ -19,3 +19,12 @@
 
 - Added offhand item durability check
 - Added multi-versions
+
+# V 0.2.0 BETA
+
+- Added HEX color manager
+- Change all default color formatting to the new one
+- Updated localization
+- Added Broken Protection
+- Removed offhand item durability check for revision
+- Updated README

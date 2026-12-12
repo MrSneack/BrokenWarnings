@@ -1,13 +1,15 @@
 package com.mrsneack.client.modules;
 
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mrsneack.client.BrokenWarningsClient;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
 
 public final class CommandManager {
+
     private CommandManager() {
     }
 
@@ -18,13 +20,32 @@ public final class CommandManager {
         });
     }
 
+    private static Text getInfo() {
+        return Text.literal("Broken Warnings Commands:\n" + "/bw breakprotection <true|false>");
+    }
+
     private static LiteralArgumentBuilder<FabricClientCommandSource> register(String command) {
         return ClientCommandManager.literal(command)
+
+                // Информация о командах
                 .executes(context -> {
-                    context.getSource().sendFeedback(
-                            Text.translatable("commands.brokenwarnings.status").formatted(Formatting.GREEN)
-                    );
+                    context.getSource().sendFeedback(getInfo());
                     return 1;
-                });
+                })
+
+                // Break Protection
+                .then(ClientCommandManager.literal("breakprotection").then(ClientCommandManager.argument("enabled", BoolArgumentType.bool()).executes(context -> {
+
+                    boolean enabled = BoolArgumentType.getBool(context, "enabled");
+
+                    BrokenWarningsClient.config.isBreakProtectionEnabled = enabled;
+
+                    SaveManager saveManager = new SaveManager();
+                    saveManager.save();
+
+                    context.getSource().sendFeedback(Text.literal("Break Protection: " + (enabled ? "Enabled" : "Disabled")));
+
+                    return 1;
+                })));
     }
 }
