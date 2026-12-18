@@ -21,7 +21,7 @@ public final class CommandManager {
     }
 
     private static Text getInfo() {
-        return Text.literal("Broken Warnings Commands:\n" + "/bw breakprotection <true|false>");
+        return ColorManager.color(Text.translatable("text.brokenwarnings.commands.info"), "#3BEDA3");
     }
 
     private static LiteralArgumentBuilder<FabricClientCommandSource> register(String command) {
