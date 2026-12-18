@@ -11,7 +11,7 @@ public final class BrokenWarningsClient implements ClientModInitializer {
 
     private final DebugTraceManager traceManager = new DebugTraceManager();
     private final NotificationsManager notificationManager = new NotificationsManager();
-    private final StopDamageManager stopDamageManager = new StopDamageManager();
+    private final BrokenProtectionManager brokenProtectionManager = new BrokenProtectionManager();
 
     @Override
     public void onInitializeClient() {
@@ -24,7 +24,7 @@ public final class BrokenWarningsClient implements ClientModInitializer {
         CommandManager.initialize();
         traceManager.info("Registered client commands");
         traceManager.info("StopDamageManager init");
-        stopDamageManager.register();
+        brokenProtectionManager.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(notificationManager::tick);
         traceManager.info("Registered durability notifications");
