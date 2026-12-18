@@ -43,7 +43,9 @@ public final class CommandManager {
                     SaveManager saveManager = new SaveManager();
                     saveManager.save();
 
-                    context.getSource().sendFeedback(Text.literal("Break Protection: " + (enabled ? "Enabled" : "Disabled")));
+                    context.getSource().sendFeedback(Text.translatable(enabled
+                            ? "text.brokenwarnings.commands.breakprotection.enabled"
+                            : "text.brokenwarnings.commands.breakprotection.disabled"));
 
                     return 1;
                 })));
