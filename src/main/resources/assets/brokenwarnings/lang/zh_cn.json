@@ -5,5 +5,6 @@
   "text.brokenwarnings.title": "注意！无法使用该物品",
   "text.brokenwarnings.commands.info": "Broken Warnings 命令：\n/bw breakprotection <true|false>",
   "text.brokenwarnings.commands.breakprotection.enabled": "防损坏保护：已启用",
-  "text.brokenwarnings.commands.breakprotection.disabled": "防损坏保护：已禁用"
+  "text.brokenwarnings.commands.breakprotection.disabled": "防损坏保护：已禁用",
+  "text.brokenwarnings.name": "Broken Warnings"
 }

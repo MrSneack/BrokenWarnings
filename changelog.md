@@ -34,8 +34,10 @@
 ### Dev
 - Change StopDamageManager name
 - Update Gradle
+- Remove Broken Warnings main java file
 
 ## Release
 - Update localization
 - Added localized and colored command feedback
 - Update README
+- Fix save system

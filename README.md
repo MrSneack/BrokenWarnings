@@ -6,6 +6,7 @@
 - __Notifies players when an item in their hand has low durability. Displayed in chat and above the hotbar__
 - __Break Protection when an item's durability is too low, using this item is blocked__
 - __Command System__
+- __Save System__
 
 ## In Development
 - **Flexible mod configuration** through Mod Menu

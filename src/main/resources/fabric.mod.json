@@ -14,9 +14,6 @@
   "icon": "assets/brokenwarnings/icon.png",
   "environment": "client",
   "entrypoints": {
-    "main": [
-      "com.mrsneack.BrokenWarnings"
-    ],
     "client": [
       "com.mrsneack.client.BrokenWarningsClient"
     ]

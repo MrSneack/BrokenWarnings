@@ -5,5 +5,8 @@
   "text.brokenwarnings.title": "Внимание! Использование предмета недоступно",
   "text.brokenwarnings.commands.info": "Команды Broken Warnings:\n/bw breakprotection <true|false>",
   "text.brokenwarnings.commands.breakprotection.enabled": "Защита от поломки: включена",
-  "text.brokenwarnings.commands.breakprotection.disabled": "Защита от поломки: выключена"
+  "text.brokenwarnings.commands.breakprotection.disabled": "Защита от поломки: выключена",
+  "text.brokenwarnings.name": "Broken Warnings",
+  "text.brokenwarnings.enabled": "Включен",
+  "text.brokenwarnings.disabled": "Выключен"
 }

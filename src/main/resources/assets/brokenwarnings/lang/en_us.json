@@ -4,6 +4,8 @@
   "text.brokenwarnings.chat_low_durability": "%s Your item %s has less than %s durability left!",
   "text.brokenwarnings.title": "Attention! Item usage unavailable",
   "text.brokenwarnings.commands.info": "Broken Warnings Commands:\n/bw breakprotection <true|false>",
-  "text.brokenwarnings.commands.breakprotection.enabled": "Break Protection: Enabled",
-  "text.brokenwarnings.commands.breakprotection.disabled": "Break Protection: Disabled"
+  "text.brokenwarnings.commands.breakprotection.toggle": "Break Protection: ",
+  "text.brokenwarnings.name": "Broken Warnings",
+  "text.brokenwarnings.enabled": "Enabled",
+  "text.brokenwarnings.disabled": "Disabled"
 }

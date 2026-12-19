@@ -24,6 +24,10 @@ public final class CommandManager {
         return ColorManager.color(Text.translatable("text.brokenwarnings.commands.info"), "#3BEDA3");
     }
 
+    private static Text getStatus(boolean enabled) {
+        return enabled ? ColorManager.color(Text.translatable("text.brokenwarnings.enabled"), "#00FF26") : ColorManager.color(Text.translatable("text.brokenwarnings.disabled"), "#FF0015");
+    }
+
     private static LiteralArgumentBuilder<FabricClientCommandSource> register(String command) {
         return ClientCommandManager.literal(command)
 
@@ -34,18 +38,18 @@ public final class CommandManager {
                 })
 
                 // Break Protection
-                .then(ClientCommandManager.literal("breakprotection").then(ClientCommandManager.argument("enabled", BoolArgumentType.bool()).executes(context -> {
+                .then(ClientCommandManager.literal("BreakProtection").then(ClientCommandManager.argument("enabled", BoolArgumentType.bool()).executes(context -> {
 
                     boolean enabled = BoolArgumentType.getBool(context, "enabled");
 
                     BrokenWarningsClient.config.isBreakProtectionEnabled = enabled;
 
-                    SaveManager saveManager = new SaveManager();
-                    saveManager.save();
+                    BrokenWarningsClient.saveManager.save();
 
-                    context.getSource().sendFeedback(Text.translatable(enabled
-                            ? "text.brokenwarnings.commands.breakprotection.enabled"
-                            : "text.brokenwarnings.commands.breakprotection.disabled"));
+                    Text toggleText = ColorManager.color(Text.translatable("text.brokenwarnings.commands.breakprotection.toggle"), "#FF5D00");
+                    Text value = getStatus(enabled);
+
+                    context.getSource().sendFeedback(Text.literal(String.valueOf(toggleText)).append(value));
 
                     return 1;
                 })));
