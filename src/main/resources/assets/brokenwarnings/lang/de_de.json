@@ -1,9 +1,9 @@
 {
   "text.brokenwarnings.attention": "Achtung!",
-  "text.brokenwarnings.low_durability": "%s Geringe Haltbarkeit: %s hat %s übrig.",
-  "text.brokenwarnings.chat_low_durability": "%s Ihr Artikel: %s hat weniger als %s Haltbarkeit übrig!",
-  "text.brokenwarnings.title": "Achtung! Gegenstandsnutzung nicht verfügbar",
-  "text.brokenwarnings.commands.info": "Broken Warnings Befehle: \n/bw breakprotection <true|false>",
-  "text.brokenwarnings.commands.breakprotection.enabled": "Bruchsicherung: Aktiviert",
-  "text.brokenwarnings.commands.breakprotection.disabled": "Bruchsicherung: Deaktiviert"
+  "text.brokenwarnings.low_durability": "%s Geringe Haltbarkeit: %s hat %s Haltbarkeit übrig.",
+  "text.brokenwarnings.chat_low_durability": "%s Dein Gegenstand %s hat weniger als %s Haltbarkeit übrig!",
+  "text.brokenwarnings.title": "Achtung! Nutzung des Gegenstands gesperrt",
+  "text.brokenwarnings.commands.info": "Broken-Warnings-Befehle:\n/bw breakprotection <true|false>",
+  "text.brokenwarnings.commands.breakprotection.enabled": "Bruchschutz: Aktiviert",
+  "text.brokenwarnings.commands.breakprotection.disabled": "Bruchschutz: Deaktiviert"
 }

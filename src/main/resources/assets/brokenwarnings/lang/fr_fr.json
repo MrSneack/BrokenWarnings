@@ -1,9 +1,9 @@
 {
-  "text.brokenwarnings.low_durability": "%s Faible durabilité: %s a %s restant.",
-  "text.brokenwarnings.attention": "Attention!",
-  "text.brokenwarnings.chat_low_durability": "%s Votre objet: %s a moins de %s de durabilité restante!",
+  "text.brokenwarnings.attention": "Attention !",
+  "text.brokenwarnings.low_durability": "%s Faible durabilité : %s a %s de durabilité restante.",
+  "text.brokenwarnings.chat_low_durability": "%s Votre objet %s a moins de %s de durabilité restante !",
   "text.brokenwarnings.title": "Attention ! Utilisation de l'objet indisponible",
-  "text.brokenwarnings.commands.info": "Commandes de Broken Warnings : \n/bw breakprotection <true|false>",
+  "text.brokenwarnings.commands.info": "Commandes de Broken Warnings :\n/bw breakprotection <true|false>",
   "text.brokenwarnings.commands.breakprotection.enabled": "Protection contre la casse : Activée",
   "text.brokenwarnings.commands.breakprotection.disabled": "Protection contre la casse : Désactivée"
 }

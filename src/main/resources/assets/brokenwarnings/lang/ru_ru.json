@@ -1,9 +1,9 @@
 {
   "text.brokenwarnings.attention": "Внимание!",
-  "text.brokenwarnings.low_durability": "%s Низкая прочность: у предмета %s осталось %s.",
-  "text.brokenwarnings.chat_low_durability": "%s Ваш предмет: %s имеет менее %s прочности!",
+  "text.brokenwarnings.low_durability": "%s Низкая прочность: у предмета %s осталось %s прочности.",
+  "text.brokenwarnings.chat_low_durability": "%s У предмета %s осталось менее %s прочности!",
   "text.brokenwarnings.title": "Внимание! Использование предмета недоступно",
-  "text.brokenwarnings.commands.info": "Команды Broken Warnings: \n/bw breakprotection <true|false>",
-  "text.brokenwarnings.commands.breakprotection.enabled": "Защита от поломки: Включена",
-  "text.brokenwarnings.commands.breakprotection.disabled": "Защита от поломки: Выключена"
+  "text.brokenwarnings.commands.info": "Команды Broken Warnings:\n/bw breakprotection <true|false>",
+  "text.brokenwarnings.commands.breakprotection.enabled": "Защита от поломки: включена",
+  "text.brokenwarnings.commands.breakprotection.disabled": "Защита от поломки: выключена"
 }
