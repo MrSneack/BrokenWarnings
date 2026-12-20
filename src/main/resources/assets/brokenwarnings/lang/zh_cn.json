@@ -1,6 +1,12 @@
 {
+  "text.brokenwarnings.attention": "注意！",
   "text.brokenwarnings.low_durability": "%s 耐久度过低：%s 仅剩 %s。",
-  "text.brokenwarnings.attention": "注意事项!",
-  "text.brokenwarnings.chat_low_durability": "%s 你的物品: %s 的耐久性还不到 %s!",
-  "text.brokenwarnings.title": "注意！无法使用该物品"
+  "text.brokenwarnings.chat_low_durability": "%s 你的物品 %s 的耐久度还不到 %s！",
+  "text.brokenwarnings.title": "注意！无法使用该物品",
+  "text.brokenwarnings.commands.info": " 命令: \n",
+  "text.brokenwarnings.commands.info_2": "/Bw BreakProtection <false | true>",
+  "text.brokenwarnings.commands.breakprotection.toggle": "防损坏保护：",
+  "text.brokenwarnings.enabled": "已启用",
+  "text.brokenwarnings.disabled": "已禁用",
+  "text.brokenwarnings.mod_name": "Broken Warnings"
 }
