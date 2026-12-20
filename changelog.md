@@ -39,5 +39,7 @@
 ## Release
 - Update localization
 - Added localized and colored command feedback
+- Update info feedback
 - Update README
+- Change main commands
 - Fix save system

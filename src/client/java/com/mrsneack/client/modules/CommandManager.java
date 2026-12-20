@@ -8,6 +8,8 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.text.Text;
 
+import java.awt.*;
+
 public final class CommandManager {
 
     private CommandManager() {
@@ -15,13 +17,13 @@ public final class CommandManager {
 
     public static void initialize() {
         ClientCommandRegistrationCallback.EVENT.register((commandDispatcher, commandRegistryAccess) -> {
-            commandDispatcher.register(register("brokenwarnings"));
-            commandDispatcher.register(register("bw"));
+            commandDispatcher.register(register("BrokenWarnings"));
+            commandDispatcher.register(register("Bw"));
         });
     }
 
     private static Text getInfo() {
-        return ColorManager.color(Text.translatable("text.brokenwarnings.commands.info"), "#3BEDA3");
+        return Text.empty().append(ColorManager.gradient(Text.translatable("text.brokenwarnings.mod_name"), "#FF3400", "#FF7200")).append(ColorManager.color(Text.translatable("text.brokenwarnings.commands.info"), "#FF5D00")).append(ColorManager.color(Text.translatable("text.brokenwarnings.commands.info_2"), "#66DB5F"));
     }
 
     private static Text getStatus(boolean enabled) {
