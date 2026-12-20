@@ -8,7 +8,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 
-public class StopDamageManager {
+public class BreakProtectionManager {
 
     private final ItemDamageManager itemDamageManager = new ItemDamageManager();
     private static final DebugTraceManager traceManager = new DebugTraceManager();
