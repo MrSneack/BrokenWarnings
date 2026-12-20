@@ -13,3 +13,4 @@
 - **Emergency item usage keybind** — temporarily disables Break Protection while held
 - **Customizable notifications** — including visual styles and sounds
 - **Public API for other mods**
+- **Fullest Broken Protection**
