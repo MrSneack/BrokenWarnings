@@ -35,6 +35,7 @@
 - Change StopDamageManager name
 - Update Gradle
 - Remove Broken Warnings main java file
+- Delete libs folder
 
 ## Release
 - Update localization
