@@ -49,7 +49,7 @@ public final class CommandManager {
                     Text toggleText = ColorManager.color(Text.translatable("text.brokenwarnings.commands.breakprotection.toggle"), "#FF5D00");
                     Text value = getStatus(enabled);
 
-                    context.getSource().sendFeedback(Text.literal(String.valueOf(toggleText)).append(value));
+                    context.getSource().sendFeedback(Text.empty().append(toggleText).append(value));
 
                     return 1;
                 })));
