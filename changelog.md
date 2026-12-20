@@ -28,3 +28,19 @@
 - Added Broken Protection
 - Removed offhand item durability check for revision
 - Updated README
+
+# V 0.2.1 BETA
+
+### Dev
+- Change StopDamageManager name
+- Update Gradle
+- Remove Broken Warnings main java file
+- Delete libs folder
+
+## Release
+- Update localization
+- Added localized and colored command feedback
+- Update info feedback
+- Update README
+- Change main commands
+- Fix save system
