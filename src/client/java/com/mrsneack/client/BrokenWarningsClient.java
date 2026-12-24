@@ -11,22 +11,25 @@ public final class BrokenWarningsClient implements ClientModInitializer {
 
     private final DebugTraceManager traceManager = new DebugTraceManager();
     private final NotificationsManager notificationManager = new NotificationsManager();
-    private final BreakProtectionManager breakProtectionManager = new BreakProtectionManager();
+    public static final BreakProtectionManager breakProtectionManager = new BreakProtectionManager();
+    private static final KeyBindManager keyBindManager = new KeyBindManager();
 
     @Override
     public void onInitializeClient() {
-        if (config.debug) {
-            traceManager.info("DEBUG ENABLED");
-        }
+        if (config.debug) traceManager.info("DEBUG ENABLED");
 
         traceManager.info("Initialize client");
 
         CommandManager.initialize();
         traceManager.info("Registered client commands");
-        traceManager.info("StopDamageManager init");
+
+        traceManager.info("Break Protection register");
         breakProtectionManager.register();
 
-        ClientTickEvents.END_CLIENT_TICK.register(notificationManager::tick);
         traceManager.info("Registered durability notifications");
+        ClientTickEvents.END_CLIENT_TICK.register(notificationManager::tick);
+
+        traceManager.info("Init keybind manager");
+        keyBindManager.init();
     }
 }

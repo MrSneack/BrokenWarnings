@@ -44,3 +44,12 @@
 - Update README
 - Change main commands
 - Fix save system
+
+# V 0.2.2 BETA
+
+### Dev
+- Changed code formatting
+- Trace manager logs cleanup
+
+### Release
+- Added emergency item usage keybind
