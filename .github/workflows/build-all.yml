@@ -1,0 +1,151 @@
+name: Build all branches
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build MC ${{ matrix.mc_version }} (${{ matrix.branch }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - branch: master
+            mc_version: '1.21.11'
+          - branch: mc/1.21
+            mc_version: '1.21'
+          - branch: mc/1.21.1
+            mc_version: '1.21.1'
+          - branch: mc/1.21.4
+            mc_version: '1.21.4'
+          - branch: mc/1.21.6
+            mc_version: '1.21.6'
+          - branch: mc/1.21.8
+            mc_version: '1.21.8'
+          - branch: mc/1.21.9
+            mc_version: '1.21.9'
+
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.branch }}
+          persist-credentials: false
+
+      - name: Read & validate project metadata
+        id: meta
+        shell: bash
+        env:
+          EXPECTED_MC_VERSION: ${{ matrix.mc_version }}
+          MATRIX_BRANCH: ${{ matrix.branch }}
+        run: |
+          set -euo pipefail
+
+          get_prop() {
+            local file="$1"
+            local key="$2"
+            awk -F= -v k="$key" '
+              $1 == k {
+                val = substr($0, length(k) + 2)
+                sub(/\r$/, "", val)
+                print val
+                exit
+              }
+            ' "$file"
+          }
+
+          mc_version="$(get_prop gradle.properties minecraft_version)"
+          mod_version="$(get_prop gradle.properties mod_version)"
+          archives_base_name="$(get_prop gradle.properties archives_base_name)"
+          dist_url="$(get_prop gradle/wrapper/gradle-wrapper.properties distributionUrl)"
+          gradle_version="$(printf '%s\n' "$dist_url" | sed -nE 's/.*gradle-([0-9]+(\.[0-9]+)*)(-rc-[0-9]+)?-(bin|all)\.zip.*/\1\3/p')"
+
+          if [[ -z "$mc_version" || -z "$mod_version" || -z "$archives_base_name" ]]; then
+            echo "::error::Failed to read project properties from gradle.properties"
+            exit 1
+          fi
+
+          if [[ -z "$gradle_version" ]]; then
+            echo "::error::Failed to parse Gradle version from gradle/wrapper/gradle-wrapper.properties (distributionUrl=$dist_url)"
+            exit 1
+          fi
+
+          if [[ "$mc_version" != "$EXPECTED_MC_VERSION" ]]; then
+            echo "::error::Branch '$MATRIX_BRANCH' has minecraft_version='$mc_version', expected '$EXPECTED_MC_VERSION'"
+            exit 1
+          fi
+
+          jar_path="build/libs/${archives_base_name}-mc_${mc_version}-${mod_version}.jar"
+
+          {
+            echo "gradle_version=$gradle_version"
+            echo "jar_path=$jar_path"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up Java 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          gradle-version: ${{ steps.meta.outputs.gradle_version }}
+          validate-wrappers: false
+
+      - name: Build with Gradle
+        shell: bash
+        run: gradle --no-daemon build
+
+      - name: Verify built jar
+        shell: bash
+        env:
+          JAR_PATH: ${{ steps.meta.outputs.jar_path }}
+        run: |
+          set -euo pipefail
+          if [[ ! -f "$JAR_PATH" ]]; then
+            echo "::error::Expected jar was not created: $JAR_PATH"
+            ls -la build/libs || true
+            exit 1
+          fi
+          ls -lh "$JAR_PATH"
+
+      - name: Upload mod jar artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mod-jar-${{ matrix.mc_version }}
+          path: ${{ steps.meta.outputs.jar_path }}
+          if-no-files-found: error
+          retention-days: 14
+
+  bundle:
+    name: Bundle all jars
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Download all jars
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: mod-jar-*
+          path: dist
+          merge-multiple: true
+
+      - name: Upload combined jars artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BrokenWarnings-all-jars
+          path: dist/*.jar
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,71 @@
+name: Sync mc/* branches from master
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Merge master into ${{ matrix.branch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        branch:
+          - mc/1.21
+          - mc/1.21.1
+          - mc/1.21.4
+          - mc/1.21.6
+          - mc/1.21.8
+          - mc/1.21.9
+
+    steps:
+      - name: Checkout ${{ matrix.branch }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.branch }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Merge master and push
+        shell: bash
+        env:
+          BRANCH: ${{ matrix.branch }}
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin master --no-tags
+
+          if git merge-base --is-ancestor origin/master HEAD; then
+            echo "::notice::Branch '$BRANCH' already contains all commits from master."
+            exit 0
+          fi
+
+          if git merge --no-edit origin/master; then
+            echo "Merged master into '$BRANCH' without conflicts."
+          else
+            conflicts="$(git diff --name-only --diff-filter=U | sort | tr '\n' ' ' | sed 's/ *$//')"
+            if [[ "$conflicts" == "gradle.properties" ]]; then
+              echo "::notice::Conflict only in gradle.properties; keeping '$BRANCH' values."
+              git checkout --ours -- gradle.properties
+              git add gradle.properties
+              GIT_EDITOR=true git commit --no-edit
+            else
+              echo "::error::Merge conflict in '$BRANCH' in unexpected files: $conflicts. Aborting merge."
+              git merge --abort
+              exit 1
+            fi
+          fi
+
+          git push origin "HEAD:$BRANCH"
