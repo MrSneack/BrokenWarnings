@@ -7,10 +7,10 @@
 - __Break Protection when an item's durability is too low, using this item is blocked__
 - __Command System__
 - __Save System__
+- __Emergency item usage keybind__ — temporarily disables Break Protection while held
 
 ## In Development
 - **Flexible mod configuration** through Mod Menu
-- **Emergency item usage keybind** — temporarily disables Break Protection while held
 - **Customizable notifications** — including visual styles and sounds
 - **Public API for other mods**
 - **Fullest Broken Protection**
