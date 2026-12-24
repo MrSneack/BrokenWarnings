@@ -29,7 +29,7 @@ public class BreakProtectionManager {
 
             if (heldItem.isEmpty()) return ActionResult.PASS;
 
-            if(!isKeyBindPressed) return ActionResult.PASS;
+            if(isKeyBindPressed) return ActionResult.PASS;
 
             int durabilityPercentage = itemDamageManager.getDurabilityPercent(heldItem);
             int blockUsing = BrokenWarningsClient.config.stopDurabilityPercentage;
