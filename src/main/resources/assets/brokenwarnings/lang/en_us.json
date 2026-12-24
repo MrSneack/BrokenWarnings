@@ -9,5 +9,6 @@
   "text.brokenwarnings.commands.breakprotection.toggle": "Break Protection: ",
   "text.brokenwarnings.enabled": "Enabled",
   "text.brokenwarnings.disabled": "Disabled",
-  "key.category.brokenwarnings": "Broken Warnings"
+  "key.category.minecraft.brokenwarnings": "Broken Warnings",
+  "key.brokenwarnings.breakProtectionStop": "Suspend Break Protection"
 }

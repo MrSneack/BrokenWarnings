@@ -9,5 +9,6 @@
   "text.brokenwarnings.enabled": "已启用",
   "text.brokenwarnings.disabled": "已禁用",
   "text.brokenwarnings.mod_name": "Broken Warnings",
-  "key.category.brokenwarnings": "Broken Warnings"
+  "key.category.minecraft.brokenwarnings": "Broken Warnings",
+  "key.brokenwarnings.breakProtectionStop": "暂停防损坏保护"
 }

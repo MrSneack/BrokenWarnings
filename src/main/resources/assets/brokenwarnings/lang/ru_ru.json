@@ -9,5 +9,6 @@
   "text.brokenwarnings.mod_name": "Broken Warnings",
   "text.brokenwarnings.enabled": "Включен",
   "text.brokenwarnings.disabled": "Выключен",
-  "key.category.brokenwarnings": "Broken Warnings"
+  "key.category.minecraft.brokenwarnings": "Broken Warnings",
+  "key.brokenwarnings.breakProtectionStop": "Приостановить защиту от поломки"
 }

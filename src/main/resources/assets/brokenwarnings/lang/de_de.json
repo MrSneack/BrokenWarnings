@@ -9,5 +9,6 @@
   "text.brokenwarnings.enabled": "Aktiviert",
   "text.brokenwarnings.disabled": "Deaktiviert",
   "text.brokenwarnings.mod_name": "Broken Warnings",
-  "key.category.brokenwarnings": "Broken Warnings"
+  "key.category.minecraft.brokenwarnings": "Broken Warnings",
+  "key.brokenwarnings.breakProtectionStop": "Bruchschutz aussetzen"
 }
