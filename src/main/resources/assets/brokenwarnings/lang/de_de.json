@@ -8,5 +8,6 @@
   "text.brokenwarnings.commands.breakprotection.toggle": "Bruchschutz: ",
   "text.brokenwarnings.enabled": "Aktiviert",
   "text.brokenwarnings.disabled": "Deaktiviert",
-  "text.brokenwarnings.mod_name": "Broken Warnings"
+  "text.brokenwarnings.mod_name": "Broken Warnings",
+  "key.category.brokenwarnings": "Broken Warnings"
 }

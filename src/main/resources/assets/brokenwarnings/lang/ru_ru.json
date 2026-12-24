@@ -8,5 +8,6 @@
   "text.brokenwarnings.commands.breakprotection.toggle": "Защита от поломки: ",
   "text.brokenwarnings.mod_name": "Broken Warnings",
   "text.brokenwarnings.enabled": "Включен",
-  "text.brokenwarnings.disabled": "Выключен"
+  "text.brokenwarnings.disabled": "Выключен",
+  "key.category.brokenwarnings": "Broken Warnings"
 }

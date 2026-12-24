@@ -8,5 +8,6 @@
   "text.brokenwarnings.commands.breakprotection.toggle": "Protection contre la casse : ",
   "text.brokenwarnings.enabled": "Activée",
   "text.brokenwarnings.disabled": "Désactivée",
-  "text.brokenwarnings.mod_name": "Broken Warnings"
+  "text.brokenwarnings.mod_name": "Broken Warnings",
+  "key.category.brokenwarnings": "Broken Warnings"
 }

@@ -8,5 +8,6 @@
   "text.brokenwarnings.commands.breakprotection.toggle": "防损坏保护：",
   "text.brokenwarnings.enabled": "已启用",
   "text.brokenwarnings.disabled": "已禁用",
-  "text.brokenwarnings.mod_name": "Broken Warnings"
+  "text.brokenwarnings.mod_name": "Broken Warnings",
+  "key.category.brokenwarnings": "Broken Warnings"
 }

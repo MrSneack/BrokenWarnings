@@ -8,5 +8,6 @@
   "text.brokenwarnings.commands.info_2": "/Bw BreakProtection <false | true>",
   "text.brokenwarnings.commands.breakprotection.toggle": "Break Protection: ",
   "text.brokenwarnings.enabled": "Enabled",
-  "text.brokenwarnings.disabled": "Disabled"
+  "text.brokenwarnings.disabled": "Disabled",
+  "key.category.brokenwarnings": "Broken Warnings"
 }
