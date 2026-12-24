@@ -14,7 +14,7 @@ public class KeyBindManager {
 
     public void init() {
         KeyBinding breakProtectionStop;
-        Category brokenWarningsCategory = Category.create(Identifier.of("Broken Warnings"));
+        Category brokenWarningsCategory = Category.create(Identifier.of("brokenwarnings"));
         BreakProtectionManager breakProtectionManager = BrokenWarningsClient.breakProtectionManager;
 
         breakProtectionStop = KeyBindingHelper.registerKeyBinding(new KeyBinding(
