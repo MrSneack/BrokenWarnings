@@ -26,6 +26,8 @@ public class SaveManager {
         public String attentionColor = "AA0000";
         public String warningColor = "FFAA00";
         public String chatColor = "FFFF55";
+        public String brokenProtectionCommandOutput = "FF5D00";
+        public String chatCommandOutput = "FFD600";
     }
 
     private final DebugTraceManager traceManager = new DebugTraceManager();
