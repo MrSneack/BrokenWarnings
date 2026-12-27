@@ -28,6 +28,14 @@ public class SaveManager {
         public String chatColor = "FFFF55";
         public String brokenProtectionCommandOutput = "FF5D00";
         public String chatCommandOutput = "FFD600";
+        public String enabled_text = "00FF26";
+        public String disabled_text = "FF0015";
+        public String mod_name_from = "FF3400";
+        public String mod_name_to = "FF7200";
+        public String commands = "FF5D00";
+        public String info_1 = "66DB5F";
+        public String info_2 = "66DB5F";
+        public String info_3 = "";
     }
 
     private final DebugTraceManager traceManager = new DebugTraceManager();
