@@ -53,3 +53,4 @@
 
 ### Release
 - Added emergency item usage keybind
+- Change LICENSE

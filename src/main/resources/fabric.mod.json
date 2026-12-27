@@ -10,7 +10,7 @@
   "contact": {
     "Github": "https://github.com/MrSneack/BrokenWarnings"
   },
-  "license": "All-Rights-Reserved",
+  "license": "BrokenWarnings-1.0",
   "icon": "assets/brokenwarnings/icon.png",
   "environment": "client",
   "entrypoints": {

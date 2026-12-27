@@ -1,2 +1,136 @@
+BROKEN WARNINGS LICENSE
+Version 1.0
+
 Copyright (c) 2026 MrSneack
-All rights reserved.
+Author: MrSneack
+Repository: https://github.com/MrSneack/BrokenWarnings
+
+This License applies to the source code, object code, documentation, assets,
+and all other materials contained in the repository identified above (the
+"Project"). By accessing, reading, downloading, copying, or using the Project,
+you accept and agree to be bound by this License. If you do not agree, you may
+not access or use the Project.
+
+1. DEFINITIONS
+
+   "Author" means MrSneack, the author and copyright holder of the Project.
+
+   "Personal Use" means use by a natural person for private, non-commercial
+   purposes, including reading and studying the source code, running the
+   Project for personal gameplay, making private copies for backup, and making
+   private modifications that are not published or distributed.
+
+   "Commercial Use" means any use of the Project or of technologies derived
+   from it for commercial advantage or monetary compensation, including but
+   not limited to selling, licensing, renting, or monetizing the Project or
+   derivative works; use in a paid product or paid service; use in connection
+   with advertising, sponsorships, or revenue-generating distribution; and use
+   on a monetized server or service.
+
+   "Competing Use" means using, copying, incorporating, modifying, adapting,
+   or deriving from the Project or its Technologies in any repository
+   (including a public repository such as GitHub), mod, client, software,
+   service, or product of your own or of a third party that is published,
+   distributed, or otherwise made available (including free of charge) and
+   that has the same or substantially similar functionality as the Project,
+   as well as assisting, encouraging, or permitting any third party to do so.
+   Private Personal Use that is not published or distributed does not
+   constitute Competing Use.
+
+   "Technologies" means the ideas, methods, algorithms, techniques, designs,
+   and code patterns embodied in the Project.
+
+   "You" means any individual or entity that accesses or uses the Project.
+
+2. GRANT OF PERMISSION
+
+   Subject to your strict compliance with this License, the Author grants you
+   a limited, worldwide, royalty-free, non-exclusive, non-transferable,
+   non-sublicensable, revocable license to:
+
+   (a) read, view, and study the source code and documentation of the Project;
+
+   (b) download and make copies of the Project for Personal Use;
+
+   (c) run and use the Project for Personal Use;
+
+   (d) modify the Project and use your modifications for Personal Use only;
+
+   (e) use the Technologies for your own Personal Use, including in your own
+       private, non-commercial projects, provided that such use does not
+       constitute Commercial Use or Competing Use.
+
+3. CONDITIONS AND RESTRICTIONS
+
+   You must comply with all of the following:
+
+   (a) No Commercial Use. You may not use the Project or any part of it,
+       including the Technologies, for Commercial Use.
+
+   (b) No Competing Use. You may not use the Project or any part of it,
+       including the Technologies, for Competing Use.
+
+   (c) No Redistribution. You may not sell, resell, publish, distribute,
+       sublicense, rent, lease, or otherwise make the Project or any modified
+       or derivative version of it available to any third party without the
+       prior written permission of the Author. This does not prohibit a
+       private copy for backup or a fork created solely to prepare and submit
+       a suggested change to the Author's repository, provided such fork is
+       not presented as a standalone or competing product and is not used for
+       Commercial Use or Competing Use.
+
+   (d) Notices. You must retain the copyright notice, the Author's name, and
+       this License in all copies of the Project. You may not remove, obscure,
+       or alter any copyright, authorship, or license notice.
+
+   (e) No Misrepresentation. You may not claim authorship of the Project or
+       represent modified versions as official versions of the Project.
+
+   (f) All rights not expressly granted to you in this License are reserved
+       by the Author.
+
+4. THIRD-PARTY MATERIALS
+
+   Third-party libraries, dependencies, assets, or other materials included in
+   or required by the Project remain subject to their own licenses and terms.
+   This License does not grant any rights to such third-party materials beyond
+   those permitted by their respective licenses.
+
+5. TERMINATION
+
+   This License is effective until terminated. It terminates automatically
+   without notice if you breach any of its terms. Upon termination, you must
+   immediately stop all use of the Project and delete or destroy all copies of
+   the Project and any modifications or derivative works in your possession or
+   control. Sections 3, 4, 5, 6, 7, and 8 survive termination.
+
+6. NO WARRANTY
+
+   THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. THE AUTHOR
+   DOES NOT WARRANT THAT THE PROJECT WILL BE ERROR-FREE, UNINTERRUPTED, OR
+   FREE OF HARMFUL COMPONENTS.
+
+7. LIMITATION OF LIABILITY
+
+   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+   AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+   CONSEQUENTIAL, OR OTHER DAMAGES WHATSOEVER (INCLUDING, WITHOUT LIMITATION,
+   LOSS OF DATA, GAME SAVES, ITEMS, PROFITS, OR GOODWILL; BUSINESS
+   INTERRUPTION; OR ANY OTHER LOSS) ARISING OUT OF OR IN CONNECTION WITH THE
+   PROJECT OR THIS LICENSE, WHETHER IN CONTRACT, TORT, OR OTHERWISE, EVEN IF
+   THE AUTHOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+8. GENERAL
+
+   If any provision of this License is held to be invalid or unenforceable,
+   that provision shall be enforced to the maximum extent possible, and the
+   remaining provisions shall remain in full force and effect. This License
+   constitutes the entire agreement between you and the Author concerning the
+   Project and supersedes any prior agreements or understandings relating to
+   it.
+
+   Requests for permission for Commercial Use, Competing Use, or distribution
+   must be obtained in writing from the Author through:
+   https://github.com/MrSneack
