@@ -28,7 +28,8 @@ public class KeyBindManager {
 
     private void checkKeyBindPress(KeyBinding key, BreakProtectionManager bm) {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            bm.isKeyBindPressed = key.isPressed();
-        });
+            if(BrokenWarningsClient.config.isBreakProtectionEnabled) {
+                bm.isKeyBindPressed = key.isPressed();
+        }});
     }
 }
