@@ -30,6 +30,7 @@ public class NotificationsManager {
         if (item != trackedStack) {
             trackedStack = item;
             warningSent = false;
+            chatWarningSent = false;
         }
 
         int durabilityPercentage = itemDamageManager.getDurabilityPercent(item);
@@ -68,6 +69,8 @@ public class NotificationsManager {
             client.player.sendMessage(message, false);
             chatWarningSent = true;
             traceManager.info(String.valueOf(durabilityPercentage));
+        } else if (durabilityPercentage > chatWarningThreshold) {
+            chatWarningSent = false;
         }
     }
 

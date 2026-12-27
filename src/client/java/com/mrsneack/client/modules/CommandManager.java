@@ -23,11 +23,19 @@ public final class CommandManager {
     }
 
     private static Text getInfo() {
-        return Text.empty().append(ColorManager.gradient(Text.translatable("text.brokenwarnings.mod_name"), "#FF3400", "#FF7200")).append(ColorManager.color(Text.translatable("text.brokenwarnings.commands.info"), "#FF5D00")).append(ColorManager.color(Text.translatable("text.brokenwarnings.commands.info_2"), "#66DB5F"));
+        String name_hex_from = BrokenWarningsClient.config.mod_name_from;
+        String name_hex_to = BrokenWarningsClient.config.mod_name_to;
+        String command_hex = BrokenWarningsClient.config.commands;
+        String info_1_hex = BrokenWarningsClient.config.info_1;
+        String info_2_hex = BrokenWarningsClient.config.info_2;
+        String info_3_hex = BrokenWarningsClient.config.info_3;
+        return Text.empty().append(ColorManager.gradient(Text.translatable("text.brokenwarnings.mod_name"), name_hex_from, name_hex_to)).append(ColorManager.color(Text.translatable("text.brokenwarnings.commands.info"), command_hex)).append(ColorManager.color(Text.translatable("text.brokenwarnings.commands.info_2"), info_1_hex)).append(ColorManager.color(Text.translatable("text.brokenwarnings.commands.info_3"),info_2_hex));
     }
 
     private static Text getStatus(boolean enabled) {
-        return enabled ? ColorManager.color(Text.translatable("text.brokenwarnings.enabled"), "#00FF26") : ColorManager.color(Text.translatable("text.brokenwarnings.disabled"), "#FF0015");
+        String en_hex = BrokenWarningsClient.config.enabled_text;
+        String dis_hex = BrokenWarningsClient.config.disabled_text;
+        return enabled ? ColorManager.color(Text.translatable("text.brokenwarnings.enabled"), en_hex) : ColorManager.color(Text.translatable("text.brokenwarnings.disabled"), dis_hex);
     }
 
     private static LiteralArgumentBuilder<FabricClientCommandSource> register(String command) {
@@ -38,21 +46,30 @@ public final class CommandManager {
                     context.getSource().sendFeedback(getInfo());
                     return 1;
                 })
-
-                // Break Protection
-                .then(ClientCommandManager.literal("BreakProtection").then(ClientCommandManager.argument("enabled", BoolArgumentType.bool()).executes(context -> {
-
+                // Chat notifications
+                .then(ClientCommandManager.literal("ChatNotifications").then(ClientCommandManager.argument("enabled", BoolArgumentType.bool()).executes(context -> {
                     boolean enabled = BoolArgumentType.getBool(context, "enabled");
-
-                    BrokenWarningsClient.config.isBreakProtectionEnabled = enabled;
-
+                    BrokenWarningsClient.config.isChatMessageEnabled = enabled;
                     BrokenWarningsClient.saveManager.save();
 
-                    Text toggleText = ColorManager.color(Text.translatable("text.brokenwarnings.commands.breakprotection.toggle"), "#FF5D00");
+                    String hex_output = BrokenWarningsClient.config.chatCommandOutput;
+                    Text toggleText = ColorManager.color(Text.translatable("text.brokenwarnings.commands.chat_notifications.toggle"), hex_output);
                     Text value = getStatus(enabled);
 
                     context.getSource().sendFeedback(Text.empty().append(toggleText).append(value));
+                    return 1;
+                })))
+                // Break Protection
+                .then(ClientCommandManager.literal("BreakProtection").then(ClientCommandManager.argument("enabled", BoolArgumentType.bool()).executes(context -> {
+                    boolean enabled = BoolArgumentType.getBool(context, "enabled");
+                    BrokenWarningsClient.config.isBreakProtectionEnabled = enabled;
+                    BrokenWarningsClient.saveManager.save();
 
+                    String hex_output = BrokenWarningsClient.config.brokenProtectionCommandOutput;
+                    Text toggleText = ColorManager.color(Text.translatable("text.brokenwarnings.commands.breakprotection.toggle"), hex_output);
+                    Text value = getStatus(enabled);
+
+                    context.getSource().sendFeedback(Text.empty().append(toggleText).append(value));
                     return 1;
                 })));
     }
