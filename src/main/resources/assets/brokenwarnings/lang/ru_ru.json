@@ -4,11 +4,13 @@
   "text.brokenwarnings.chat_low_durability": "%s У предмета %s осталось менее %s прочности!",
   "text.brokenwarnings.title": "Внимание! Использование предмета недоступно",
   "text.brokenwarnings.commands.info": " команды: \n",
-  "text.brokenwarnings.commands.info_2": "/Bw BreakProtection <false | true>",
+  "text.brokenwarnings.commands.info_2": "/Bw BreakProtection <false | true> \n",
+  "text.brokenwarnings.commands.info_3": "/Bw ChatNotifications <false | true>",
   "text.brokenwarnings.commands.breakprotection.toggle": "Защита от поломки: ",
   "text.brokenwarnings.mod_name": "Broken Warnings",
   "text.brokenwarnings.enabled": "Включен",
   "text.brokenwarnings.disabled": "Выключен",
+  "text.brokenwarnings.commands.chat_notifications.toggle": "Уведомления в чате: ",
   "key.category.minecraft.brokenwarnings": "Broken Warnings",
   "key.brokenwarnings.breakProtectionStop": "Приостановить защиту от поломки"
 }

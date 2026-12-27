@@ -4,10 +4,12 @@
   "text.brokenwarnings.chat_low_durability": "%s Votre objet %s a moins de %s de durabilité restante !",
   "text.brokenwarnings.title": "Attention ! Utilisation de l'objet indisponible",
   "text.brokenwarnings.commands.info": " commandes : \n",
-  "text.brokenwarnings.commands.info_2": "/Bw BreakProtection <false | true>",
+  "text.brokenwarnings.commands.info_2": "/Bw BreakProtection <false | true> \n",
+  "text.brokenwarnings.commands.info_3": "/Bw ChatNotifications <false | true>",
   "text.brokenwarnings.commands.breakprotection.toggle": "Protection contre la casse : ",
   "text.brokenwarnings.enabled": "Activée",
   "text.brokenwarnings.disabled": "Désactivée",
+  "text.brokenwarnings.commands.chat_notifications.toggle": "Notifications dans le chat : ",
   "text.brokenwarnings.mod_name": "Broken Warnings",
   "key.category.minecraft.brokenwarnings": "Broken Warnings",
   "key.brokenwarnings.breakProtectionStop": "Suspendre la protection contre la casse"

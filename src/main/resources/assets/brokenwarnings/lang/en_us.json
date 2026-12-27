@@ -5,10 +5,12 @@
   "text.brokenwarnings.title": "Attention! Item usage unavailable",
   "text.brokenwarnings.mod_name": "Broken Warnings",
   "text.brokenwarnings.commands.info": " commands: \n",
-  "text.brokenwarnings.commands.info_2": "/Bw BreakProtection <false | true>",
+  "text.brokenwarnings.commands.info_2": "/Bw BreakProtection <false | true> \n",
+  "text.brokenwarnings.commands.info_3": "/Bw ChatNotifications <false | true>",
   "text.brokenwarnings.commands.breakprotection.toggle": "Break Protection: ",
   "text.brokenwarnings.enabled": "Enabled",
   "text.brokenwarnings.disabled": "Disabled",
+  "text.brokenwarnings.commands.chat_notifications.toggle":  "Chat Notifications: ",
   "key.category.minecraft.brokenwarnings": "Broken Warnings",
   "key.brokenwarnings.breakProtectionStop": "Suspend Break Protection"
 }

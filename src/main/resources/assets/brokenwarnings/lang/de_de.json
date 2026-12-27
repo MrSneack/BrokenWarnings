@@ -4,10 +4,12 @@
   "text.brokenwarnings.chat_low_durability": "%s Dein Gegenstand %s hat weniger als %s Haltbarkeit übrig!",
   "text.brokenwarnings.title": "Achtung! Nutzung des Gegenstands gesperrt",
   "text.brokenwarnings.commands.info": " Befehle: \n",
-  "text.brokenwarnings.commands.info_2": "/Bw BreakProtection <false | true>",
+  "text.brokenwarnings.commands.info_2": "/Bw BreakProtection <false | true> \n",
+  "text.brokenwarnings.commands.info_3": "/Bw ChatNotifications <false | true>",
   "text.brokenwarnings.commands.breakprotection.toggle": "Bruchschutz: ",
   "text.brokenwarnings.enabled": "Aktiviert",
   "text.brokenwarnings.disabled": "Deaktiviert",
+  "text.brokenwarnings.commands.chat_notifications.toggle": "Chat-Benachrichtigungen: ",
   "text.brokenwarnings.mod_name": "Broken Warnings",
   "key.category.minecraft.brokenwarnings": "Broken Warnings",
   "key.brokenwarnings.breakProtectionStop": "Bruchschutz aussetzen"
